@@ -1,0 +1,371 @@
+{
+  "global": {
+    "color": {
+      "primitive": {
+        "indigo": {
+          "500": { "value": "#4F46E5", "type": "color", "description": "Base accent" },
+          "600": { "value": "#4338CA", "type": "color", "description": "Accent hover" },
+          "50":  { "value": "#EEF2FF", "type": "color" },
+          "100": { "value": "#E0E7FF", "type": "color" },
+          "200": { "value": "#C7D2FE", "type": "color" }
+        },
+        "emerald": {
+          "600": { "value": "#059669", "type": "color", "description": "Success" },
+          "50":  { "value": "#ECFDF5", "type": "color" },
+          "100": { "value": "#D1FAE5", "type": "color" }
+        },
+        "amber": {
+          "600": { "value": "#D97706", "type": "color", "description": "Warning" },
+          "50":  { "value": "#FFFBEB", "type": "color" },
+          "100": { "value": "#FEF3C7", "type": "color" }
+        },
+        "red": {
+          "600": { "value": "#DC2626", "type": "color", "description": "Danger" },
+          "50":  { "value": "#FEF2F2", "type": "color" },
+          "100": { "value": "#FEE2E2", "type": "color" }
+        },
+        "blue": {
+          "600": { "value": "#2563EB", "type": "color", "description": "Info" },
+          "50":  { "value": "#EFF6FF", "type": "color" },
+          "100": { "value": "#DBEAFE", "type": "color" }
+        },
+        "gray": {
+          "50":  { "value": "#F5F7FA", "type": "color" },
+          "100": { "value": "#EEF2F7", "type": "color" },
+          "200": { "value": "#E2E8F0", "type": "color" },
+          "300": { "value": "#CBD5E1", "type": "color" },
+          "500": { "value": "#718096", "type": "color" },
+          "800": { "value": "#1A202C", "type": "color" }
+        }
+      },
+
+      "semantic": {
+        "bg":           { "value": "{global.color.primitive.gray.50}",  "type": "color", "description": "Page background" },
+        "surface":      { "value": "#FFFFFF",                            "type": "color", "description": "Card / panel background" },
+        "surface-2":    { "value": "{global.color.primitive.gray.100}", "type": "color", "description": "Subtle secondary surface, table header" },
+        "border":       { "value": "{global.color.primitive.gray.200}", "type": "color", "description": "Default border" },
+        "border-2":     { "value": "{global.color.primitive.gray.300}", "type": "color", "description": "Stronger border, divider" },
+        "text-primary": { "value": "{global.color.primitive.gray.800}", "type": "color", "description": "Body text, headings" },
+        "text-muted":   { "value": "{global.color.primitive.gray.500}", "type": "color", "description": "Secondary text, labels, placeholders" },
+        "accent":       { "value": "{global.color.primitive.indigo.500}", "type": "color", "description": "Primary brand / interactive color" },
+        "accent-hover": { "value": "{global.color.primitive.indigo.600}", "type": "color", "description": "Accent on hover" },
+        "success":      { "value": "{global.color.primitive.emerald.600}", "type": "color" },
+        "warning":      { "value": "{global.color.primitive.amber.600}",   "type": "color" },
+        "danger":       { "value": "{global.color.primitive.red.600}",     "type": "color" },
+        "info":         { "value": "{global.color.primitive.blue.600}",    "type": "color" }
+      },
+
+      "alpha": {
+        "description": "Opacity variants used in Tailwind via /N modifier. Use as fill opacity in Figma.",
+        "accent-10":   { "value": "#4F46E51A", "type": "color", "description": "accent / 10% — nav active bg, badge bg" },
+        "accent-15":   { "value": "#4F46E526", "type": "color", "description": "accent / 15% — nav active border" },
+        "accent-20":   { "value": "#4F46E533", "type": "color", "description": "accent / 20% — button bg" },
+        "accent-30":   { "value": "#4F46E54D", "type": "color", "description": "accent / 30% — button bg hover" },
+        "success-10":  { "value": "#0596691A", "type": "color" },
+        "success-20":  { "value": "#05966933", "type": "color" },
+        "warning-10":  { "value": "#D977061A", "type": "color" },
+        "warning-20":  { "value": "#D9770633", "type": "color" },
+        "danger-5":    { "value": "#DC26260D", "type": "color" },
+        "danger-10":   { "value": "#DC26261A", "type": "color" },
+        "danger-20":   { "value": "#DC262633", "type": "color" },
+        "info-10":     { "value": "#2563EB1A", "type": "color" },
+        "black-60":    { "value": "#00000099", "type": "color", "description": "Modal backdrop" }
+      },
+
+      "score": {
+        "description": "Score band colors. Each band has text, bg, border + glow shadow.",
+        "excellent": {
+          "text":   { "value": "#059669", "type": "color", "description": "Score ≥ 80" },
+          "bg":     { "value": "#ECFDF5", "type": "color" },
+          "border": { "value": "#A7F3D0", "type": "color" },
+          "glow":   { "value": "0 0 16px rgba(5, 150, 105, 0.15)", "type": "boxShadow" }
+        },
+        "good": {
+          "text":   { "value": "#2563EB", "type": "color", "description": "Score 60–79" },
+          "bg":     { "value": "#EFF6FF", "type": "color" },
+          "border": { "value": "#BFDBFE", "type": "color" },
+          "glow":   { "value": "0 0 16px rgba(37, 99, 235, 0.15)", "type": "boxShadow" }
+        },
+        "average": {
+          "text":   { "value": "#D97706", "type": "color", "description": "Score 40–59" },
+          "bg":     { "value": "#FFFBEB", "type": "color" },
+          "border": { "value": "#FDE68A", "type": "color" },
+          "glow":   { "value": "0 0 16px rgba(217, 119, 6, 0.15)", "type": "boxShadow" }
+        },
+        "poor": {
+          "text":   { "value": "#DC2626", "type": "color", "description": "Score < 40" },
+          "bg":     { "value": "#FEF2F2", "type": "color" },
+          "border": { "value": "#FECACA", "type": "color" },
+          "glow":   { "value": "0 0 16px rgba(220, 38, 38, 0.15)", "type": "boxShadow" }
+        },
+        "none": {
+          "text":   { "value": "#CBD5E1", "type": "color", "description": "No data / unreliable" },
+          "bg":     { "value": "#F8FAFC", "type": "color" },
+          "border": { "value": "#E2E8F0", "type": "color" }
+        }
+      }
+    },
+
+    "typography": {
+      "fontFamily": {
+        "display":  { "value": "Syne",      "type": "fontFamilies", "description": "Headings, logo, section titles. Weight 600–700." },
+        "body":     { "value": "DM Sans",   "type": "fontFamilies", "description": "Body text, UI labels, buttons. Weight 400–600." },
+        "mono":     { "value": "Fira Code", "type": "fontFamilies", "description": "Numeric values, dates, code snippets." }
+      },
+      "fontSize": {
+        "10": { "value": "10px", "type": "fontSizes", "description": "Category labels, micro annotations" },
+        "11": { "value": "11px", "type": "fontSizes", "description": "Score sub-labels, uppercase tracking" },
+        "12": { "value": "12px", "type": "fontSizes", "description": "xs — table headers, badges" },
+        "13": { "value": "13px", "type": "fontSizes", "description": "Table action icons" },
+        "14": { "value": "14px", "type": "fontSizes", "description": "sm — sidebar nav, buttons, body secondary" },
+        "16": { "value": "16px", "type": "fontSizes", "description": "Base body text" },
+        "18": { "value": "18px", "type": "fontSizes", "description": "Logo" },
+        "20": { "value": "20px", "type": "fontSizes" },
+        "24": { "value": "24px", "type": "fontSizes", "description": "Page title (h1)" },
+        "36": { "value": "36px", "type": "fontSizes", "description": "Score card metric (text-4xl)" },
+        "48": { "value": "48px", "type": "fontSizes", "description": "Large score card (text-5xl)" }
+      },
+      "fontWeight": {
+        "regular":   { "value": "400", "type": "fontWeights" },
+        "medium":    { "value": "500", "type": "fontWeights" },
+        "semibold":  { "value": "600", "type": "fontWeights" },
+        "bold":      { "value": "700", "type": "fontWeights" }
+      },
+      "lineHeight": {
+        "tight":    { "value": "1.1",  "type": "lineHeights", "description": "Score numbers, large mono" },
+        "snug":     { "value": "1.25", "type": "lineHeights" },
+        "normal":   { "value": "1.5",  "type": "lineHeights", "description": "Body text default" },
+        "relaxed":  { "value": "1.625","type": "lineHeights", "description": "Long-form text in Methodology/Periods" }
+      },
+      "letterSpacing": {
+        "tighter":  { "value": "-0.025em", "type": "letterSpacing", "description": "Logo tracking-tight" },
+        "normal":   { "value": "0",        "type": "letterSpacing" },
+        "wider":    { "value": "0.05em",   "type": "letterSpacing", "description": "Sidebar section label" },
+        "widest":   { "value": "0.1em",    "type": "letterSpacing", "description": "UPPERCASE score sub-labels" }
+      },
+
+      "style": {
+        "description": "Composite text styles — reference these in Figma Text Styles.",
+        "page-title":      { "value": { "fontFamily": "{global.typography.fontFamily.display}", "fontWeight": "{global.typography.fontWeight.bold}",    "fontSize": "{global.typography.fontSize.24}", "lineHeight": "{global.typography.lineHeight.tight}" }, "type": "typography" },
+        "section-title":   { "value": { "fontFamily": "{global.typography.fontFamily.display}", "fontWeight": "{global.typography.fontWeight.semibold}", "fontSize": "{global.typography.fontSize.14}", "lineHeight": "{global.typography.lineHeight.snug}" }, "type": "typography" },
+        "logo":            { "value": { "fontFamily": "{global.typography.fontFamily.display}", "fontWeight": "{global.typography.fontWeight.bold}",    "fontSize": "{global.typography.fontSize.18}", "letterSpacing": "{global.typography.letterSpacing.tighter}" }, "type": "typography" },
+        "body-sm":         { "value": { "fontFamily": "{global.typography.fontFamily.body}",    "fontWeight": "{global.typography.fontWeight.regular}", "fontSize": "{global.typography.fontSize.14}", "lineHeight": "{global.typography.lineHeight.normal}" }, "type": "typography" },
+        "body-xs":         { "value": { "fontFamily": "{global.typography.fontFamily.body}",    "fontWeight": "{global.typography.fontWeight.regular}", "fontSize": "{global.typography.fontSize.12}", "lineHeight": "{global.typography.lineHeight.relaxed}" }, "type": "typography" },
+        "label-caps":      { "value": { "fontFamily": "{global.typography.fontFamily.body}",    "fontWeight": "{global.typography.fontWeight.semibold}", "fontSize": "{global.typography.fontSize.10}", "letterSpacing": "{global.typography.letterSpacing.widest}" }, "type": "typography", "description": "Table headers, section dividers — ALL CAPS" },
+        "button-sm":       { "value": { "fontFamily": "{global.typography.fontFamily.body}",    "fontWeight": "{global.typography.fontWeight.medium}",  "fontSize": "{global.typography.fontSize.14}", "lineHeight": "{global.typography.lineHeight.snug}" }, "type": "typography" },
+        "mono-score-lg":   { "value": { "fontFamily": "{global.typography.fontFamily.mono}",    "fontWeight": "{global.typography.fontWeight.bold}",    "fontSize": "{global.typography.fontSize.48}", "lineHeight": "{global.typography.lineHeight.tight}" }, "type": "typography", "description": "Main score number on employee card" },
+        "mono-score-md":   { "value": { "fontFamily": "{global.typography.fontFamily.mono}",    "fontWeight": "{global.typography.fontWeight.bold}",    "fontSize": "{global.typography.fontSize.36}", "lineHeight": "{global.typography.lineHeight.tight}" }, "type": "typography", "description": "Score card on dashboard" },
+        "mono-badge":      { "value": { "fontFamily": "{global.typography.fontFamily.mono}",    "fontWeight": "{global.typography.fontWeight.semibold}", "fontSize": "{global.typography.fontSize.12}", "lineHeight": "{global.typography.lineHeight.snug}" }, "type": "typography", "description": "Metric cell badge" },
+        "mono-date":       { "value": { "fontFamily": "{global.typography.fontFamily.mono}",    "fontWeight": "{global.typography.fontWeight.regular}", "fontSize": "{global.typography.fontSize.14}" }, "type": "typography", "description": "Date columns in task table" }
+      }
+    },
+
+    "spacing": {
+      "description": "Base unit = 4px (Tailwind default). Values correspond to Tailwind spacing scale.",
+      "0.5": { "value": "2px",  "type": "spacing" },
+      "1":   { "value": "4px",  "type": "spacing" },
+      "1.5": { "value": "6px",  "type": "spacing" },
+      "2":   { "value": "8px",  "type": "spacing" },
+      "2.5": { "value": "10px", "type": "spacing" },
+      "3":   { "value": "12px", "type": "spacing" },
+      "4":   { "value": "16px", "type": "spacing" },
+      "5":   { "value": "20px", "type": "spacing" },
+      "6":   { "value": "24px", "type": "spacing" },
+      "7":   { "value": "28px", "type": "spacing" },
+      "8":   { "value": "32px", "type": "spacing" },
+      "10":  { "value": "40px", "type": "spacing" },
+      "12":  { "value": "48px", "type": "spacing" },
+      "16":  { "value": "64px", "type": "spacing" }
+    },
+
+    "borderRadius": {
+      "sm":   { "value": "6px",  "type": "borderRadius", "description": "rounded-md — small badges, dropdown items" },
+      "md":   { "value": "8px",  "type": "borderRadius", "description": "rounded-lg — nav items, small buttons, inputs" },
+      "lg":   { "value": "12px", "type": "borderRadius", "description": "rounded-xl — tables, cards, modals" },
+      "xl":   { "value": "16px", "type": "borderRadius", "description": "rounded-2xl — large cards, score panels, modals" },
+      "full": { "value": "9999px","type": "borderRadius", "description": "Pills, spinners" }
+    },
+
+    "borderWidth": {
+      "1": { "value": "1px", "type": "borderWidth", "description": "Default border (all elements)" },
+      "2": { "value": "2px", "type": "borderWidth", "description": "Active source card (Admin page)" }
+    },
+
+    "shadow": {
+      "none":   { "value": "none",                                                              "type": "boxShadow" },
+      "sm":     { "value": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",                                  "type": "boxShadow", "description": "Login card, subtle elevation" },
+      "base":   { "value": "0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)",    "type": "boxShadow" },
+      "glow-green":  { "value": "0 0 16px rgba(5, 150, 105, 0.15)",  "type": "boxShadow", "description": "Score excellent glow" },
+      "glow-blue":   { "value": "0 0 16px rgba(37, 99, 235, 0.15)",  "type": "boxShadow", "description": "Score good glow" },
+      "glow-yellow": { "value": "0 0 16px rgba(217, 119, 6, 0.15)",  "type": "boxShadow", "description": "Score average glow" },
+      "glow-red":    { "value": "0 0 16px rgba(220, 38, 38, 0.15)",  "type": "boxShadow", "description": "Score poor glow" }
+    },
+
+    "opacity": {
+      "30":  { "value": "0.30", "type": "opacity" },
+      "40":  { "value": "0.40", "type": "opacity", "description": "Disabled / muted icons" },
+      "50":  { "value": "0.50", "type": "opacity" },
+      "60":  { "value": "0.60", "type": "opacity", "description": "text-muted/60" },
+      "95":  { "value": "0.95", "type": "opacity", "description": "Header backdrop" }
+    },
+
+    "animation": {
+      "duration": {
+        "fast":    { "value": "150ms", "type": "other", "description": "Hover transitions (nav, buttons)" },
+        "normal":  { "value": "300ms", "type": "other", "description": "Modals, cards (fade-in, slide-up)" }
+      },
+      "easing": {
+        "default": { "value": "ease-out", "type": "other" }
+      },
+      "description": "fade-in: opacity 0→1 over 300ms. slide-up: opacity 0→1 + translateY 8px→0 over 300ms."
+    },
+
+    "size": {
+      "sidebar-width":    { "value": "208px", "type": "sizing", "description": "w-52" },
+      "header-height":    { "value": "52px",  "type": "sizing", "description": "Approx sticky header" },
+      "icon-logo-box":    { "value": "32px",  "type": "sizing", "description": "Header logo container w-8 h-8" },
+      "icon-logo-box-lg": { "value": "40px",  "type": "sizing", "description": "Login page logo container w-10 h-10" },
+      "spinner":          { "value": "24px",  "type": "sizing", "description": "Page loader w-6 h-6" },
+      "max-w-sm":         { "value": "384px", "type": "sizing", "description": "Login card, confirm modals" },
+      "max-w-2xl":        { "value": "672px", "type": "sizing", "description": "Admin page content" },
+      "max-w-4xl":        { "value": "896px", "type": "sizing", "description": "Employees, Structure pages" },
+      "max-w-5xl":        { "value": "1024px","type": "sizing", "description": "Employee card" },
+      "max-w-6xl":        { "value": "1152px","type": "sizing", "description": "Dashboard" }
+    }
+  },
+
+  "component": {
+    "nav-item": {
+      "description": "Sidebar navigation link. Two states: default and active.",
+      "default": {
+        "text-color":   { "value": "{global.color.semantic.text-muted}", "type": "color" },
+        "bg":           { "value": "transparent",                         "type": "color" },
+        "border-color": { "value": "transparent",                         "type": "color" },
+        "padding-x":    { "value": "{global.spacing.3}",                  "type": "spacing" },
+        "padding-y":    { "value": "{global.spacing.2.5}",                "type": "spacing" },
+        "border-radius":{ "value": "{global.borderRadius.md}",            "type": "borderRadius" },
+        "font-size":    { "value": "{global.typography.fontSize.14}",     "type": "fontSizes" },
+        "font-weight":  { "value": "{global.typography.fontWeight.medium}","type": "fontWeights" }
+      },
+      "active": {
+        "text-color":   { "value": "{global.color.semantic.accent}",      "type": "color" },
+        "bg":           { "value": "{global.color.alpha.accent-10}",      "type": "color" },
+        "border-color": { "value": "{global.color.alpha.accent-15}",      "type": "color" }
+      }
+    },
+
+    "button-primary": {
+      "description": "Accent ghost button (Add, Recalculate, etc.)",
+      "bg":           { "value": "{global.color.alpha.accent-20}",        "type": "color" },
+      "bg-hover":     { "value": "{global.color.alpha.accent-30}",        "type": "color" },
+      "text-color":   { "value": "{global.color.semantic.accent}",        "type": "color" },
+      "border-color": { "value": "#4F46E54D",                             "type": "color", "description": "accent/30" },
+      "border-radius":{ "value": "{global.borderRadius.md}",              "type": "borderRadius" },
+      "padding-x":    { "value": "{global.spacing.4}",                    "type": "spacing" },
+      "padding-y":    { "value": "{global.spacing.2}",                    "type": "spacing" },
+      "font-size":    { "value": "{global.typography.fontSize.14}",       "type": "fontSizes" },
+      "font-weight":  { "value": "{global.typography.fontWeight.medium}", "type": "fontWeights" }
+    },
+
+    "button-solid": {
+      "description": "Solid accent button — Login submit",
+      "bg":           { "value": "{global.color.semantic.accent}",        "type": "color" },
+      "bg-hover":     { "value": "{global.color.semantic.accent-hover}",  "type": "color" },
+      "text-color":   { "value": "#FFFFFF",                               "type": "color" },
+      "border-radius":{ "value": "{global.borderRadius.lg}",              "type": "borderRadius" },
+      "padding-x":    { "value": "{global.spacing.4}",                    "type": "spacing" },
+      "padding-y":    { "value": "{global.spacing.2.5}",                  "type": "spacing" },
+      "font-size":    { "value": "{global.typography.fontSize.14}",       "type": "fontSizes" },
+      "font-weight":  { "value": "{global.typography.fontWeight.semibold}","type": "fontWeights" }
+    },
+
+    "button-ghost": {
+      "description": "Neutral ghost button — Cancel, secondary actions",
+      "bg":           { "value": "transparent",                            "type": "color" },
+      "bg-hover":     { "value": "{global.color.semantic.surface-2}",     "type": "color" },
+      "text-color":   { "value": "{global.color.semantic.text-muted}",    "type": "color" },
+      "border-color": { "value": "{global.color.semantic.border}",        "type": "color" },
+      "border-radius":{ "value": "{global.borderRadius.md}",              "type": "borderRadius" }
+    },
+
+    "button-danger": {
+      "bg":           { "value": "{global.color.alpha.danger-20}",        "type": "color" },
+      "bg-hover":     { "value": "{global.color.alpha.danger-10}",        "type": "color" },
+      "text-color":   { "value": "{global.color.semantic.danger}",        "type": "color" },
+      "border-color": { "value": "#DC262633",                             "type": "color" }
+    },
+
+    "input": {
+      "bg":            { "value": "{global.color.semantic.bg}",           "type": "color" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "border-color-focus": { "value": "#4F46E580",                       "type": "color", "description": "accent/50" },
+      "text-color":    { "value": "{global.color.semantic.text-primary}", "type": "color" },
+      "placeholder-color": { "value": "#71809666",                        "type": "color", "description": "text-muted/40" },
+      "border-radius": { "value": "{global.borderRadius.lg}",             "type": "borderRadius" },
+      "padding-x":     { "value": "{global.spacing.4}",                   "type": "spacing" },
+      "padding-y":     { "value": "{global.spacing.2.5}",                 "type": "spacing" },
+      "font-size":     { "value": "{global.typography.fontSize.14}",      "type": "fontSizes" }
+    },
+
+    "card": {
+      "bg":            { "value": "{global.color.semantic.surface}",      "type": "color" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "border-radius": { "value": "{global.borderRadius.xl}",             "type": "borderRadius" },
+      "padding":       { "value": "{global.spacing.6}",                   "type": "spacing" }
+    },
+
+    "modal": {
+      "bg":            { "value": "{global.color.semantic.surface}",      "type": "color" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "border-radius": { "value": "{global.borderRadius.xl}",             "type": "borderRadius" },
+      "padding":       { "value": "{global.spacing.6}",                   "type": "spacing" },
+      "max-width":     { "value": "{global.size.max-w-sm}",               "type": "sizing" },
+      "backdrop":      { "value": "{global.color.alpha.black-60}",        "type": "color" }
+    },
+
+    "table": {
+      "bg":            { "value": "{global.color.semantic.surface}",      "type": "color" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "border-radius": { "value": "{global.borderRadius.lg}",             "type": "borderRadius" },
+      "header-bg":     { "value": "{global.color.semantic.surface-2}",    "type": "color" },
+      "row-hover-bg":  { "value": "#EEF2F760",                            "type": "color", "description": "surface/60" },
+      "cell-padding-x":{ "value": "{global.spacing.4}",                   "type": "spacing" },
+      "cell-padding-y":{ "value": "{global.spacing.3}",                   "type": "spacing" },
+      "header-font-size":   { "value": "{global.typography.fontSize.12}", "type": "fontSizes" },
+      "header-font-weight": { "value": "{global.typography.fontWeight.semibold}", "type": "fontWeights" }
+    },
+
+    "badge-metric": {
+      "description": "Inline metric value badge inside table cells",
+      "border-radius": { "value": "{global.borderRadius.sm}", "type": "borderRadius" },
+      "padding-x":     { "value": "{global.spacing.2}",       "type": "spacing" },
+      "padding-y":     { "value": "2px",                      "type": "spacing" },
+      "font-family":   { "value": "{global.typography.fontFamily.mono}", "type": "fontFamilies" },
+      "font-size":     { "value": "{global.typography.fontSize.12}",     "type": "fontSizes" },
+      "font-weight":   { "value": "{global.typography.fontWeight.semibold}", "type": "fontWeights" }
+    },
+
+    "score-card": {
+      "description": "Summary score card on Dashboard",
+      "border-radius": { "value": "{global.borderRadius.lg}",   "type": "borderRadius" },
+      "padding":       { "value": "{global.spacing.5}",         "type": "spacing" },
+      "min-width-sm":  { "value": "148px",                      "type": "sizing", "description": "Metric cards" },
+      "min-width-lg":  { "value": "200px",                      "type": "sizing", "description": "Total score card" }
+    },
+
+    "header": {
+      "bg":            { "value": "#F5F7FAF2",                            "type": "color", "description": "bg/95 with backdrop blur" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "padding-x":     { "value": "{global.spacing.6}",                   "type": "spacing" },
+      "padding-y":     { "value": "{global.spacing.3}",                   "type": "spacing" }
+    },
+
+    "sidebar": {
+      "width":         { "value": "{global.size.sidebar-width}",          "type": "sizing" },
+      "bg":            { "value": "#FFFFFF80",                            "type": "color", "description": "surface/50" },
+      "border-color":  { "value": "{global.color.semantic.border}",       "type": "color" },
+      "padding-x":     { "value": "{global.spacing.3}",                   "type": "spacing" },
+      "padding-y":     { "value": "{global.spacing.4}",                   "type": "spacing" }
+    }
+  }
+}

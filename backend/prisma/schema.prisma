@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id              String                    @id
+  name            String
+  parentId        String?                   @map("parent_id")
+  level           Int                       @default(0)
+  createdAt       DateTime                  @default(now()) @map("created_at")
+  parent          Department?               @relation("DeptHierarchy", fields: [parentId], references: [id])
+  children        Department[]              @relation("DeptHierarchy")
+  employees       Employee[]
+  metricProfiles  DepartmentMetricProfile[]
+  performanceScores EmployeePerformanceScore[]
+
+  @@index([parentId])
+  @@index([level])
+  @@map("departments")
+}
+
+model Employee {
+  id                String                    @id
+  departmentId      String                    @map("department_id")
+  fullName          String                    @map("full_name")
+  position          String?
+  status            String                    @default("active")
+  createdAt         DateTime                  @default(now()) @map("created_at")
+  updatedAt         DateTime                  @updatedAt @map("updated_at")
+  department        Department                @relation(fields: [departmentId], references: [id])
+  tasks             Task[]
+  metricValues      EmployeeMetricValue[]
+  performanceScores EmployeePerformanceScore[]
+
+  @@map("employees")
+}
+
+model ReportingPeriod {
+  id                String                    @id
+  periodType        String                    @map("period_type")
+  periodStart       DateTime                  @map("period_start")
+  periodEnd         DateTime                  @map("period_end")
+  label             String
+  isClosed          Boolean                   @default(false) @map("is_closed")
+  createdAt         DateTime                  @default(now()) @map("created_at")
+  tasks             Task[]
+  metricValues      EmployeeMetricValue[]
+  performanceScores EmployeePerformanceScore[]
+
+  @@map("reporting_periods")
+}
+
+model Task {
+  id                String          @id
+  employeeId        String          @map("employee_id")
+  reportingPeriodId String          @map("reporting_period_id")
+  title             String
+  deadline          DateTime
+  closedAt          DateTime?       @map("closed_at")
+  isCompletedInTime Boolean         @default(false) @map("is_completed_in_time")
+  estimateHours     Float?          @map("estimate_hours")
+  actualHours       Float?          @map("actual_hours")
+  returnsCount      Int             @default(0) @map("returns_count")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+  employee          Employee        @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  period            ReportingPeriod @relation(fields: [reportingPeriodId], references: [id])
+
+  @@map("tasks")
+}
+
+model MetricDefinition {
+  id          String                    @id
+  code        String                    @unique
+  name        String
+  description String?
+  valueType   String                    @map("value_type")
+  direction   String
+  targetValue Float?                    @map("target_value")
+  isActive    Boolean                   @default(true) @map("is_active")
+  createdAt   DateTime                  @default(now()) @map("created_at")
+  updatedAt   DateTime                  @updatedAt @map("updated_at")
+  profiles    DepartmentMetricProfile[]
+  metricValues EmployeeMetricValue[]
+
+  @@map("metric_definitions")
+}
+
+model DepartmentMetricProfile {
+  id                 String           @id
+  departmentId       String           @map("department_id")
+  metricDefinitionId String           @map("metric_definition_id")
+  weight             Float
+  sortOrder          Int?             @map("sort_order")
+  createdAt          DateTime         @default(now()) @map("created_at")
+  updatedAt          DateTime         @updatedAt @map("updated_at")
+  department         Department       @relation(fields: [departmentId], references: [id])
+  metricDefinition   MetricDefinition @relation(fields: [metricDefinitionId], references: [id])
+
+  @@unique([departmentId, metricDefinitionId])
+  @@map("department_metric_profiles")
+}
+
+model EmployeeMetricValue {
+  id                 String           @id
+  employeeId         String           @map("employee_id")
+  reportingPeriodId  String           @map("reporting_period_id")
+  metricDefinitionId String           @map("metric_definition_id")
+  rawValue           Float?           @map("raw_value")
+  normalizedValue    Float?           @map("normalized_value")
+  dataPointsCount    Int?             @map("data_points_count")
+  dataPointsPassed   Int?             @map("data_points_passed")
+  isReliable         Boolean          @default(false) @map("is_reliable")
+  calculatedAt       DateTime?        @map("calculated_at")
+  createdAt          DateTime         @default(now()) @map("created_at")
+  updatedAt          DateTime         @updatedAt @map("updated_at")
+  employee           Employee         @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  period             ReportingPeriod  @relation(fields: [reportingPeriodId], references: [id])
+  metricDefinition   MetricDefinition @relation(fields: [metricDefinitionId], references: [id])
+
+  @@unique([employeeId, reportingPeriodId, metricDefinitionId])
+  @@map("employee_metric_values")
+}
+
+model EmployeePerformanceScore {
+  id                       String          @id
+  employeeId               String          @map("employee_id")
+  reportingPeriodId        String          @map("reporting_period_id")
+  departmentIdAtCalculation String         @map("department_id_at_calculation")
+  totalScore               Float?          @map("total_score")
+  metricsCountTotal        Int             @map("metrics_count_total")
+  metricsCountFilled       Int             @map("metrics_count_filled")
+  coverageRatio            Float           @map("coverage_ratio")
+  isReliable               Boolean         @map("is_reliable")
+  calculatedAt             DateTime        @map("calculated_at")
+  createdAt                DateTime        @default(now()) @map("created_at")
+  updatedAt                DateTime        @updatedAt @map("updated_at")
+  employee                 Employee        @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  period                   ReportingPeriod @relation(fields: [reportingPeriodId], references: [id])
+  department               Department      @relation(fields: [departmentIdAtCalculation], references: [id])
+
+  @@unique([employeeId, reportingPeriodId])
+  @@map("employee_performance_scores")
+}
